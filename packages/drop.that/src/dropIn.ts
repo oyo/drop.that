@@ -203,8 +203,10 @@ const dropIn = async (options?: Partial<DropInOptions>): Promise<DropItem> =>
       }
     }
 
-    const handleError = async (e: unknown) =>
-      await handleBuffer(textEncoder.encode(JSON.stringify(e, null, 2)).buffer)
+    const handleError = async (_e: unknown) => {
+      // ignore
+      // await handleBuffer(textEncoder.encode(JSON.stringify(e, null, 2)).buffer)
+    }
 
     const readFile = async (filelist: FileList | null) => {
       if (!filelist) return
